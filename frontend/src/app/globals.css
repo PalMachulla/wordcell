@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Color Palette (4 colors):
+  - bg-primary: #0a0a0a (near black)
+  - bg-secondary: #141414 (dark gray)
+  - accent: #10b981 (terminal green)
+  - text: #a3a3a3 / #e5e5e5 (gray/white)
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 64%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 160 84% 39%;
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#0a0a0a] text-[#e5e5e5] antialiased;
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #10b981;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar - minimal */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Terminal log styling */
+.log-entry {
+  font-size: 12px;
+  line-height: 1.6;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+.log-timestamp {
+  color: #525252;
+}
+
+.log-info {
+  color: #10b981;
+}
+
+.log-warning {
+  color: #f59e0b;
+}
+
+.log-error {
+  color: #ef4444;
+}
+
+.log-debug {
+  color: #6b7280;
+}
+
+.log-url {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Score bar */
+.score-bar {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 0;
+}
+
+.score-bar-fill {
+  height: 100%;
+  background: #10b981;
+  transition: width 0.5s ease-out;
+}
+
+/* Input styling */
+input, select {
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+input::placeholder {
+  color: #525252;
+}
+
+input:focus {
+  outline: none;
+  border-color: #10b981;
+}
+
+/* Minimal button */
+.btn-primary {
+  background: #10b981;
+  color: #0a0a0a;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.btn-primary:hover {
+  background: #059669;
+}
+
+.btn-primary:disabled {
+  background: #1a1a1a;
+  color: #525252;
+  cursor: not-allowed;
+}
+
+/* Status indicators */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-active {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.status-pending {
+  background: #404040;
+}
+
+.status-complete {
+  background: #10b981;
+}
+
+/* Code/Terminal block */
+.terminal-block {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  font-size: 12px;
+}
+
+/* Divider */
+.divider {
+  border-top: 1px solid #1a1a1a;
+}
+
+/* Shimmer text effect for processing states */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #10b981 0%,
+    #34d399 25%,
+    #6ee7b7 50%,
+    #34d399 75%,
+    #10b981 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 2s linear infinite;
+}
+
+/* Collapsible log group */
+.log-group {
+  border-left: 2px solid #262626;
+  margin-left: 4px;
+  padding-left: 8px;
+  transition: all 0.2s ease;
+}
+
+.log-group.collapsed {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.log-group-header {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+.log-group-header:hover {
+  color: #10b981;
+}
+
+.log-group-toggle {
+  display: inline-block;
+  width: 12px;
+  transition: transform 0.2s ease;
+}
+
+.log-group-toggle.collapsed {
+  transform: rotate(-90deg);
+}
+
+/* Phase completion indicator */
+.phase-complete {
+  border-left-color: #10b981;
+}
+
+.phase-active {
+  border-left-color: #6366f1;
+}
+
+/* Only the active step indicator pulses - not the whole section */
+.active-step-indicator {
+  animation: pulse-subtle 1.5s ease-in-out infinite;
+}
+
+/* Spinner for active processing */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #1a1a1a;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
